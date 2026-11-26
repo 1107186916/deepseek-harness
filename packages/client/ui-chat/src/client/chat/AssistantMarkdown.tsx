@@ -82,16 +82,19 @@ export const AssistantMarkdown = memo(function AssistantMarkdown({
     if (groupPart === 'response' && block.kind === 'reasoning') continue
     switch (block.kind) {
       case 'text':
+        // The surface hook lets an optional stylesheet color assistant prose
+        // without matching reasoning previews, which render compact Markdown.
         rendered.push(
-          <MarkdownText
-            key={i}
-            text={block.text}
-            streaming={streaming}
-            labels={labels}
-            fileMentions={mentions}
-            pathImages={pathImages}
-            textInteractionSource={textInteractionSource}
-          />,
+          <div key={i} data-markdown-surface="assistant">
+            <MarkdownText
+              text={block.text}
+              streaming={streaming}
+              labels={labels}
+              fileMentions={mentions}
+              pathImages={pathImages}
+              textInteractionSource={textInteractionSource}
+            />
+          </div>,
         )
         break
       case 'reasoning':

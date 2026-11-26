@@ -66,6 +66,24 @@ describe('tails', () => {
     expect(stopped.getByText('已停止')).toBeTruthy()
   })
 
+  it('marks assistant prose with the surface hook and leaves reasoning outside it', () => {
+    const view = render(
+      <AssistantMarkdown renderSlot={() => null} useDisclosure={useDisclosure} useGroupAction={useSearchableHidden}
+        usePresentation={useDetailedPresentation}
+        t={t}
+        blocks={[
+          { kind: 'text', text: 'answer words' },
+          { kind: 'reasoning', text: 'thinking hard' },
+        ]}
+        streaming
+        loadImage={unusedImageLoader}
+      />,
+    )
+    const surface = view.container.querySelector('[data-markdown-surface="assistant"]')
+    expect(surface?.textContent).toContain('answer words')
+    expect(surface?.textContent).not.toContain('thinking hard')
+  })
+
   it('AssistantMarkdown skips the root shell when only tool-call heads remain', () => {
     // Tool heads are drawn by ChatView's tool groups; an empty root between
     // groups is layout noise (no text, no pulse, no interrupted marker).

@@ -1,0 +1,53 @@
+/* Semantic assistant-Markdown palette. Structure (headings, list markers,
+   links, inline code) carries the accent; supporting prose stays secondary;
+   body text keeps the primary label token. Every value is a theme alias, so
+   both color schemes and third-party themes follow without overrides.
+
+   Scoped to the surface hook AssistantMarkdown puts around text blocks, so
+   reasoning previews and other Markdown surfaces keep their own typography.
+   The `> div` step outranks the `.markdown` rules regardless of which
+   stylesheet the module loader installs first. */
+
+[data-markdown-surface='assistant'] > div :is(h1, h2, h3) {
+  color: var(--dsw-alias-link);
+}
+
+[data-markdown-surface='assistant'] > div :is(h4, h5, h6) {
+  color: var(--dsw-alias-label-secondary);
+}
+
+[data-markdown-surface='assistant'] > div em {
+  color: var(--dsw-alias-label-secondary);
+}
+
+/* Emphasis inside a heading keeps the heading's own tier. */
+[data-markdown-surface='assistant'] > div :is(h1, h2, h3, h4, h5, h6) em {
+  color: inherit;
+}
+
+[data-markdown-surface='assistant'] > div blockquote {
+  border-left-color: var(--dsw-alias-link);
+  color: var(--dsw-alias-label-secondary);
+}
+
+[data-markdown-surface='assistant'] > div li::marker {
+  color: var(--dsw-alias-state-business-primary);
+}
+
+[data-markdown-surface='assistant'] > div :not(pre) > code {
+  color: var(--dsw-alias-state-business-primary);
+}
+
+[data-markdown-surface='assistant'] > div th {
+  background: var(--dsw-alias-markdown-code-block);
+  color: var(--dsw-alias-label-secondary);
+}
+
+[data-markdown-surface='assistant'] > div hr {
+  background: var(--dsw-alias-link);
+  opacity: 0.4;
+}
+
+[data-markdown-surface='assistant'] > div del {
+  color: var(--dsw-alias-label-tertiary);
+}
