@@ -1,6 +1,6 @@
 ---
 description: "为 Web 客户端的助手 Markdown 提供按语义区分的强调色。"
-kind: "package-reference"
+kind: "package-bundle"
 ---
 
 # @deepseek-ai/dsh-client-ui-markdown-tone
@@ -26,6 +26,8 @@ kind: "package-reference"
 ## 使用本包
 
 挂到已经包含 `@deepseek-ai/dsh-client-ui-chat` 的 Web 客户端组合里。它没有配置字段，也不需要注入服务。
+
+本包同时也是可安装组合包：`dsh plugin --profile <name> add @deepseek-ai/dsh-client-ui-markdown-tone` 会在该 profile 中挂载下面的行，插件市场索引也可以列出同一个包以引导安装。
 
 ### 何时选择它
 

@@ -1,6 +1,6 @@
 ---
 description: "Semantic accent colors for assistant Markdown in the Web client."
-kind: "package-reference"
+kind: "package-bundle"
 ---
 
 # @deepseek-ai/dsh-client-ui-markdown-tone
@@ -26,6 +26,8 @@ Colors assistant Markdown by information role. Headings, list markers, links, an
 ## Use this package
 
 Mount it in a Web client composition that already includes `@deepseek-ai/dsh-client-ui-chat`. It has no configuration fields and needs no service injection.
+
+This package is also an installable bundle: `dsh plugin --profile <name> add @deepseek-ai/dsh-client-ui-markdown-tone` mounts the row below in that profile, and a plugin market index can list the same package for guided installation.
 
 ### When to choose it
 

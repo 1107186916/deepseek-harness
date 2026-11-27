@@ -1,7 +1,7 @@
 {
   "name": "@deepseek-ai/dsh-client-ui-markdown-tone",
   "description": "Semantic accent colors for assistant Markdown in the Web client",
-  "version": "0.2.3-alpha.2",
+  "version": "0.2.4",
   "publishConfig": {
     "access": "public"
   },
@@ -23,9 +23,13 @@
       "default": "./lib/client.js"
     },
     "./src/*": "./src/*",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
   },
   "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
     "client": {
       "inject": [
         "@deepseek-ai/dsh-client-ui-chat"
@@ -38,6 +42,9 @@
     "watch": "tsdown --watch"
   },
   "license": "MIT",
+  "engines": {
+    "dsh": ">=0.2.0 <0.3.0"
+  },
   "peerDependencies": {
     "@deepseek-ai/cordis": "workspace:~"
   },
@@ -48,6 +55,7 @@
   "files": [
     "lib/index.js",
     "lib/client.js",
+    "cordis.patch.yml",
     "lib/types/**/*.d.ts",
     "lib/types/**/*.d.ts.map",
     "lib/**/*.js.map",

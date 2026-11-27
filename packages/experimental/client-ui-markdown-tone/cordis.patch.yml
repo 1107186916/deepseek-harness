@@ -1,0 +1,4 @@
+# Optional assistant Markdown colors; shipped profiles do not include this layer.
+- insert:
+    - id: markdown-tone
+      name: '@deepseek-ai/dsh-client-ui-markdown-tone'

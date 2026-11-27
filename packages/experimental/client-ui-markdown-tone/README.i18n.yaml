@@ -3,8 +3,8 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write packages/experimental/client-ui-markdown-tone/README.md
 /:
-  en: abc68c34846b8726
-  zh: 88c92bb031a3f235
+  en: eed01659d2d37499
+  zh: 6bbe721ed6032de5
 /deepseek-ai-dsh-client-ui-markdown-tone:
   en: 81fcdd08f65c2e8b
   zh: 91d7da3c3f877049
@@ -15,8 +15,8 @@
   en: d152484eb41ac6b4
   zh: 09388d293f9be9cb
 /deepseek-ai-dsh-client-ui-markdown-tone/use-this-package:
-  en: 95382e6d9db995f8
-  zh: cb4164e89a03fc1f
+  en: 8f3c28aa5823501d
+  zh: e1412f07cd470c66
 /deepseek-ai-dsh-client-ui-markdown-tone/use-this-package/when-to-choose-it:
   en: 433bb15fd7d4655f
   zh: 6dcd1237a16fc806
